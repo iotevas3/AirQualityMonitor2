@@ -9,7 +9,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -30,7 +29,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Últimos 7 días"
+                android:text="Datos guardados en la nube"
                 android:textSize="12sp"
                 android:gravity="center"
                 android:textColor="#808080"
@@ -38,7 +37,7 @@
 
         </LinearLayout>
 
-        <!-- Tabla de historial SIMPLIFICADA -->
+        <!-- Tabla de historial -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -62,11 +61,12 @@
                     android:textColor="#FFFFFF"
                     android:textStyle="bold" />
 
+                <!-- CAMBIO: PM2.5 -> PPM -->
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="PM2.5"
+                    android:text="PPM"
                     android:textColor="#FFFFFF"
                     android:textStyle="bold"
                     android:gravity="center" />
@@ -82,142 +82,31 @@
 
             </LinearLayout>
 
-            <!-- Filas de datos (ejemplos) -->
+            <!-- AQUI SE INSERTARÁN LAS FILAS AUTOMÁTICAMENTE -->
             <LinearLayout
+                android:id="@+id/historyContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:padding="12dp"
-                android:background="#FFFFFF">
+                android:orientation="vertical"
+                android:animateLayoutChanges="true">
 
-                <TextView
-                    android:layout_width="0dp"
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="28/10/2025" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="42 μg/m³"
-                    android:gravity="center" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Moderada"
-                    android:gravity="center"
-                    android:textColor="#FF9800" />
-
+                    android:layout_gravity="center"
+                    android:layout_margin="20dp"/>
             </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="#E0E0E0" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:padding="12dp"
-                android:background="#FFFFFF">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="27/10/2025" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="28 μg/m³"
-                    android:gravity="center" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Moderada"
-                    android:gravity="center"
-                    android:textColor="#FF9800" />
-
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="#E0E0E0" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:padding="12dp"
-                android:background="#FFFFFF">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="26/10/2025" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="15 μg/m³"
-                    android:gravity="center" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Buena"
-                    android:gravity="center"
-                    android:textColor="#4CAF50" />
-
-            </LinearLayout>
-
-            <!-- Más filas... -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="... (más registros)"
-                android:gravity="center"
-                android:padding="16dp"
-                android:textColor="#808080" />
 
         </LinearLayout>
 
-        <!-- Botones de acción -->
-        <LinearLayout
+        <Button
+            android:id="@+id/btnRefresh"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="16dp">
-
-            <Button
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Exportar CSV"
-                android:layout_marginEnd="8dp"
-                android:backgroundTint="#2196F3" />
-
-            <Button
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Filtrar"
-                android:layout_marginStart="8dp"
-                android:backgroundTint="#808080" />
-
-        </LinearLayout>
+            android:text="Actualizar Lista"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#2196F3" />
 
     </LinearLayout>
 </ScrollView>
